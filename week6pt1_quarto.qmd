@@ -1,0 +1,113 @@
+---
+title: "My first quarto project"
+format: html
+editor: visual
+date: today
+toc: true
+number-section: true
+bibliography: references.bib
+---
+
+## Quarto
+
+Quarto enables you to weave together content and executable code into a finished document. To learn more about Quarto see <https://quarto.org>.
+
+## Running Code
+
+When you click the **Render** button a document will be generated that includes both content and the output of embedded code. You can embed code like this:
+
+```{r}
+1 + 1
+```
+
+You can add options to executable code like this
+
+```{r}
+#| echo: false
+2 * 2
+```
+
+The `echo: false` option disables the printing of code (only output is displayed).
+
+::: callout-tip
+## just testing!
+
+hi
+:::
+
+![](https://www.google.com/imgres?q=sheffield&imgurl=https%3A%2F%2Fwww.welcometosheffield.co.uk%2Fmedia%2F3ndhot3g%2Fsheffield-peace-gardens-dusk-crop.jpg%3Fwidth%3D600%26height%3D600%26mode%3Dmax&imgrefurl=https%3A%2F%2Fwww.welcometosheffield.co.uk%2Fcontent%2Farticles%2Ftimeout-names-sheffield-the-second-best-city-break-in-europe%2F&docid=-SRPc2GubOK6GM&tbnid=RK-nUD0U0b4OVM&vet=12ahUKEwj40rXilLKYAxVbVPEDHQDoC8MQnPAOegQIPRAA..i&w=600&h=600&hcb=2&ved=2ahUKEwj40rXilLKYAxVbVPEDHQDoC8MQnPAOegQIPRAA)
+
+```{r}
+#| include: TRUE
+#| message: FALSE
+#| warning: FALSE
+#| fig.show: 'hide' 
+
+
+data(mtcars)
+plot(mtcars$hp, mtcars$mpg,
+     xlab = "Horsepower",
+     ylab = "Miles per Gallon",
+     main = "Scatter Plot of Horsepower vs. Miles Per Gallon")
+
+## Base R Scatter Plot {#sec-baser}
+
+
+```
+
+```{r}
+#| echo: FALSE
+#| fig-height: 3
+#| fig-width: 5
+#| fig-cap: "This is a scatter plot looking at fuel efficiancy and horsepower for different cars."
+data(mtcars)
+plot(mtcars$hp, mtcars$mpg,
+     xlab = "Horsepower",
+     ylab = "Miles per Gallon",
+     main = "Scatter Plot of Horsepower vs. Miles Per Gallon")
+```
+
+```{r}
+#| label: fig-scatter
+#| echo: false
+#| fig-cap: "This is a scatter plot looking at fuel efficiency and horsepower for different cars."
+#| fig-height: 3
+#| fig-width: 5
+
+data(mtcars)
+
+plot(mtcars$hp, mtcars$mpg,
+     xlab = "Horsepower",
+     ylab = "Miles per Gallon",
+     main = "Scatter Plot of Horsepower vs. Miles Per Gallon")
+
+
+```
+
+```{r}
+#| echo: FALSE
+#| message: FALSE
+#| label: fig-iris 
+#| fig.height: 3
+#| fig.width: 5
+#| fig.cap: "This is a scatter plot made with the iris dataset."
+#|
+library(ggplot2)
+data(iris)
+
+ggplot(data = iris, mapping = aes(x = Sepal.Width, y = Sepal.Length, color = Species)) +
+    geom_point() +
+    geom_smooth(method = "lm", se = FALSE, linetype = "dashed") +
+    facet_wrap(~ Species) +
+    labs(title = "Sepal Dimensions and Trends by Species",
+    x = "Sepal Width",
+    y = "Sepal Length",
+    color = "Species") +
+    theme_bw()
+```
+
+The mean sepal length in the iris dataset is `r round(mean(iris$Sepal.Length, na.rm = TRUE), 2)`
+
+Einstein's famous equation is 𝐸 = 𝑚𝑐[2]{.smallcaps}
+
+[@Di2022]
