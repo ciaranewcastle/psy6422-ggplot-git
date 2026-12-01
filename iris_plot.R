@@ -5,17 +5,9 @@ library(dplyr)
 data(iris)
 
 # Create a scatter plot of petal length vs. petal width, coloured by species
-ggplot(data = iris, aes(x = Petal.Width, y = Petal.Length, color = Species)) +
-  geom_point() +
-  labs(
-    title = "Iris Petal Dimensions by Species",
-    x = "Petal Width (cm)",
-    y = "Petal Length (cm)"
-  ) +
-  theme_minimal()
 
 
-ggplot(data = iris, aes(x = Petal.Width, y = Petal.Length, color = Species)) +
+ggplot(data = iris, aes(x = Petal.Width, y = Petal.Length, color = Species, shape = Species)) +
   geom_point() +
   geom_smooth(method = "lm", se = FALSE) +
   scale_color_brewer(palette = "Dark2") +
